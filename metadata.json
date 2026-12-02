@@ -1,0 +1,8 @@
+{
+  "name": "Portal Web Aplikasi Koreksi Otomatis AI",
+  "description": "Portal web langsung untuk Aplikasi Koreksi Otomatis AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
