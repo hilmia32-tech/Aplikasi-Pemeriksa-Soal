@@ -40,6 +40,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var progressBar: ProgressBar
     private lateinit var btnBack: ImageButton
     private lateinit var btnForward: ImageButton
+    private lateinit var btnRefresh: ImageButton
     private lateinit var btnHome: ImageButton
 
     private var filePathCallback: ValueCallback<Array<Uri>>? = null
@@ -88,6 +89,7 @@ class MainActivity : AppCompatActivity() {
         progressBar = findViewById(R.id.progressBar)
         btnBack = findViewById(R.id.btnBack)
         btnForward = findViewById(R.id.btnForward)
+        btnRefresh = findViewById(R.id.btnRefresh)
         btnHome = findViewById(R.id.btnHome)
 
         setupNavigationButtons()
@@ -223,6 +225,10 @@ class MainActivity : AppCompatActivity() {
             if (webView.canGoForward()) {
                 webView.goForward()
             }
+        }
+
+        btnRefresh.setOnClickListener {
+            webView.reload()
         }
 
         btnHome.setOnClickListener {

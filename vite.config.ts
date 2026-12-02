@@ -52,7 +52,7 @@ export default defineConfig(() => {
         },
         workbox: {
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
-          navigateFallbackDenylist: [/^\/unduh\.html$/],
+          navigateFallbackDenylist: [/^\/unduh\.html$/, /\.apk$/i],
           runtimeCaching: [
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
@@ -89,6 +89,37 @@ export default defineConfig(() => {
           type: 'module',
         },
       }),
+      {
+        name: 'serve-root-apk',
+        configureServer(server) {
+          server.middlewares.use('/Aplikasi-Koreksi-Otomatis-AI.apk', (_req, res, next) => {
+            const apkPath = path.resolve(__dirname, 'Aplikasi-Koreksi-Otomatis-AI.apk');
+            if (!fs.existsSync(apkPath)) {
+              next();
+              return;
+            }
+            const stat = fs.statSync(apkPath);
+            res.setHeader('Content-Type', 'application/vnd.android.package-archive');
+            res.setHeader(
+              'Content-Disposition',
+              'attachment; filename="Aplikasi-Koreksi-Otomatis-AI.apk"',
+            );
+            res.setHeader('Content-Length', stat.size);
+            fs.createReadStream(apkPath).pipe(res);
+          });
+        },
+        closeBundle(error?: Error): void {
+          if (error) {
+            return;
+          }
+          const distDir = path.resolve(__dirname, 'dist');
+          const apkSrc = path.resolve(__dirname, 'Aplikasi-Koreksi-Otomatis-AI.apk');
+          const apkDest = path.resolve(distDir, 'Aplikasi-Koreksi-Otomatis-AI.apk');
+          if (fs.existsSync(distDir) && fs.existsSync(apkSrc)) {
+            fs.copyFileSync(apkSrc, apkDest);
+          }
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
