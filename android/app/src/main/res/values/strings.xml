@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Koreksi Otomatis AI</string>
+    <string name="nav_back">Kembali</string>
+    <string name="nav_forward">Selanjutnya</string>
+    <string name="nav_home">Halaman Awal</string>
 </resources>
